@@ -2,6 +2,7 @@ name: 📢 Question
 description: Ask a question about PyPokéClient
 assignees: ["RistoAle97"]
 labels: ["question"]
+type: task
 
 body:
   - type: textarea

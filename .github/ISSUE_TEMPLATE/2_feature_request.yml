@@ -2,6 +2,7 @@ name: 🛠️ Feature Request
 description: Suggest a feature or an enhancement
 assignees: ["RistoAle97"]
 labels: ["enhancement"]
+type: feature
 
 body:
   - type: textarea

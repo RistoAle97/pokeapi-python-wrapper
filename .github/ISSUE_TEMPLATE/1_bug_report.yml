@@ -1,7 +1,8 @@
 name: 🐛 Bug Report
 description: Create a report to help us reproduce and fix the bug
 assignees: "RistoAle97"
-labels: "bug"
+labels: ["bug"]
+type: bug
 
 body:
   - type: textarea
