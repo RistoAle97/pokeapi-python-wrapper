@@ -30,7 +30,7 @@ Repository = "https://github.com/RistoAle97/pokeapi-python-wrapper"
 
 [project.optional-dependencies]
 cache = [
-  "hishel[httpx2]>=1.4.0",
+  "hishel[httpx2]>=2.0.0",
 ]
 
 [dependency-groups]

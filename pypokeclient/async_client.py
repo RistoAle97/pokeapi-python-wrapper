@@ -7,8 +7,9 @@ import httpx2
 from pydantic import validate_call
 
 from . import models
+from ._parsing import parse_json, parse_json_list
 
-logger = logging.getLogger(__name__.split(".")[0])
+logger = logging.getLogger(__name__)
 
 
 class AsyncClient:
@@ -19,8 +20,8 @@ class AsyncClient:
 
         Args:
             http_client (httpx2.AsyncClient): an `httpx2.AsyncClient` used to send request to the API. Please note that
-                `hishel.AsyncCacheClient` is a subclass of `httpx2.AsyncClient` so you can pass an instance of that
-                class if you want to cache the responses.
+                `hishel.httpx2.AsyncCacheClient` is a subclass of `httpx2.AsyncClient` so you can pass an instance of
+                that class if you want to cache the responses.
         """
         self._owns_http_client = False
         if http_client is None:
@@ -83,11 +84,13 @@ class AsyncClient:
 
     async def _get_resource[T](self, endpoint: str, key: int | str, model: type[T]) -> T:
         response = await self._api_request(f"{endpoint}/{key}")
-        return model(**response.json())
+        return parse_json(model, response.content)
+        # return model(**response.json())
 
     async def _get_resources[T](self, endpoint: str, key: int | str, model: type[T]) -> list[T]:
         response = await self._api_request(f"{endpoint}/{key}")
-        return [model(**data) for data in response.json()]
+        return parse_json_list(model, response.content)
+        # return [model(**data) for data in response.json()]
 
     # ===========================================
     # Resource lists

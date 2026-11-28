@@ -38,8 +38,8 @@ Caching is done by leveraging the [hishel](https://hishel.com/) package, as such
 ```python
 import logging
 
-from hishel import SyncSqliteStorage
-from hishel.httpx2 import SyncCacheClient
+from hishel import SqliteStorage
+from hishel.httpx2 import CacheClient
 from pypokeclient import Client
 
 # Set up the logger
@@ -50,8 +50,8 @@ console_handler.setFormatter(logging.Formatter("%(levelname)s - %(message)s"))
 logger.addHandler(console_handler)
 
 # Note that hishel.SyncCacheClient is a subclass of httpx2.Client
-http_client = SyncCacheClient(
-    storage=SyncSqliteStorage(database_path="pypokeclient_cache.db"),
+http_client = CacheClient(
+    storage=SqliteStorage(database_path="pypokeclient_cache.db"),
     base_url="https://pokeapi.co/api/v2/",
 )
 with Client(http_client) as sync_client:
