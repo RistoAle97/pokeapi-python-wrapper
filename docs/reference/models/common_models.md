@@ -14,6 +14,8 @@ tags:
 
 ::: pypokeclient.models.common_models.Encounter
 
+::: pypokeclient.models.common_models.EncounterPokemonDetail
+
 ::: pypokeclient.models.common_models.FlavorText
 
 ::: pypokeclient.models.common_models.GenerationGameIndex

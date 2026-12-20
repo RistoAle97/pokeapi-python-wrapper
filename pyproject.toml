@@ -1,6 +1,6 @@
 [project]
 name = "pypokeclient"
-version = "3.0.0"
+version = "3.1.0"
 description = "Synchronous and asynchronous clients to interact with PokéAPI"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -86,3 +86,6 @@ docstring-code-format = true
 
 [tool.tombi.format.rules]
 line-width = 120
+
+[tool.ty.src]
+include = ["pypokeclient"]

@@ -28,6 +28,16 @@ tags:
 
 ::: pypokeclient.models.pokemon.pokemon.PokemonStat
 
-::: pypokeclient.models.pokemon.pokemon.PokemonSprite
+::: pypokeclient.models.pokemon.pokemon.PokemonSprites
+
+::: pypokeclient.models.pokemon.pokemon.PokemonSpritesOther
+
+::: pypokeclient.models.pokemon.pokemon.PokemonSpritesOtherDreamWorld
+
+::: pypokeclient.models.pokemon.pokemon.PokemonSpritesOtherHome
+
+::: pypokeclient.models.pokemon.pokemon.PokemonSpritesOtherShowdown
+
+::: pypokeclient.models.pokemon.pokemon.PokemonSpritesOtherOfficialArtwork
 
 ::: pypokeclient.models.pokemon.pokemon.PokemonCries

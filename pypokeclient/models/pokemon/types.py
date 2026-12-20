@@ -44,7 +44,7 @@ class Type:
     names: list[Name]
     pokemon: list[TypePokemon]
     moves: list[NamedAPIResource]
-    sprites: dict | None = None  # undocumented in PokéAPI docs
+    sprites: dict | None = None
 
 
 @dataclass(frozen=True)

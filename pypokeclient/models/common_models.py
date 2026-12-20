@@ -52,6 +52,8 @@ class Encounter:
         condition_values (list[NamedAPIResource]): The condition values required for this encounter.
         chance (int): The chance of encountering the Pokémon under these conditions, expressed as a percentage.
         method (NamedAPIResource): The method used to encounter the Pokémon.
+        pokemon_details (EncounterPokemonDetail | None): Additional details about the encountered Pokémon, or `None`
+            if no additional details are available.
     """
 
     min_level: int
@@ -59,6 +61,24 @@ class Encounter:
     condition_values: list[NamedAPIResource]
     chance: int
     method: NamedAPIResource
+    pokemon_details: EncounterPokemonDetail | None
+
+
+@dataclass(frozen=True)
+class EncounterPokemonDetail:
+    """Represent additional details about an encountered Pokémon.
+
+    Attributes:
+        min_perfect_ivs (int | None): The minimum number of perfect IVs the Pokémon can have, or `None` if unspecified.
+        always_shiny (bool): Whether the encountered Pokémon is always shiny.
+        never_shiny (bool): Whether the encountered Pokémon can never be shiny.
+        is_alpha (bool): Whether the encountered Pokémon is an Alpha Pokémon.
+    """
+
+    min_perfect_ivs: int | None
+    always_shiny: bool
+    never_shiny: bool
+    is_alpha: bool
 
 
 @dataclass(frozen=True)

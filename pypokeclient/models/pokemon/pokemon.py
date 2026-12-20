@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pydantic import Field
 from pydantic.dataclasses import dataclass
 
 from pypokeclient.models.common_models import NamedAPIResource, VersionGameIndex
@@ -37,7 +38,7 @@ class Pokemon:
         past_types (list[PokemonTypePast]): The historical types this Pokémon had in previous generations.
         past_abilities (list[PokemonAbilityPast]): The historical abilities this Pokémon had in previous generations.
         past_stats (list[PokemonStatPast]): The historical stats this Pokémon had in previous generations.
-        sprites (PokemonSprite): The sprites used to depict this Pokémon.
+        sprites (PokemonSprites): The sprites used to depict this Pokémon.
         cries (PokemonCries): The audio recordings of this Pokémon's cries.
         species (NamedAPIResource): The species to which this Pokémon belongs.
         stats (list[PokemonStat]): The base stats and effort values associated with this Pokémon.
@@ -60,7 +61,7 @@ class Pokemon:
     past_types: list[PokemonTypePast]
     past_abilities: list[PokemonAbilityPast]
     past_stats: list[PokemonStatPast]
-    sprites: PokemonSprite
+    sprites: PokemonSprites
     cries: PokemonCries
     species: NamedAPIResource
     stats: list[PokemonStat]
@@ -194,6 +195,7 @@ class PokemonMoveVersion:
     version_group: NamedAPIResource
     level_learned_at: int
     order: int | None
+    enhancement_level: int | None
 
 
 @dataclass(frozen=True)
@@ -212,7 +214,7 @@ class PokemonStat:
 
 
 @dataclass(frozen=True)
-class PokemonSprite:
+class PokemonSprites:
     """Represent the sprites available for a Pokémon.
 
     Attributes:
@@ -226,8 +228,8 @@ class PokemonSprite:
         back_female (str | None): The URL of the female back-facing battle sprite, or `None` if unavailable.
         back_shiny_female (str | None): The URL of the shiny female back-facing battle sprite, or `None` if
             unavailable.
-        other (dict | None): Additional sprite collections, such as official artwork, Home sprites, and Dream World
-            sprites, or `None` if unavailable.
+        other (PokemonSpritesOther): Additional sprite collections, such as official artwork, Home sprites, and Dream
+            World sprites, or `None` if unavailable.
         versions (dict | None): Sprite collections grouped by game generation and version, or `None` if unavailable.
     """
 
@@ -239,8 +241,95 @@ class PokemonSprite:
     back_shiny: str | None
     back_female: str | None
     back_shiny_female: str | None
-    other: dict | None = None  # undocumented in PokéAPI docs
-    versions: dict | None = None  # undocumented in PokéAPI docs
+    other: PokemonSpritesOther
+    versions: dict | None = None
+
+
+@dataclass(frozen=True)
+class PokemonSpritesOther:
+    """Represent additional sprite collections available for a Pokémon.
+
+    Attributes:
+        dream_world (PokemonSpritesOtherDreamWorld): The Dream World sprites.
+        home (PokemonSpritesOtherHome): The Pokémon HOME sprites.
+        showdown (PokemonSpritesOtherShowdown): The Pokémon Showdown sprites.
+        official_artwork (PokemonSpritesOtherOfficialArtwork): The official artwork sprites.
+    """
+
+    dream_world: PokemonSpritesOtherDreamWorld
+    home: PokemonSpritesOtherHome
+    showdown: PokemonSpritesOtherShowdown
+    official_artwork: PokemonSpritesOtherOfficialArtwork = Field(alias="official-artwork")
+
+
+@dataclass(frozen=True)
+class PokemonSpritesOtherDreamWorld:
+    """Represent the Dream World sprites available for a Pokémon.
+
+    Attributes:
+        front_default (str | None): The URL of the default front-facing sprite, or `None` if unavailable.
+        front_female (str | None): The URL of the female front-facing sprite, or `None` if unavailable.
+    """
+
+    front_default: str | None
+    front_female: str | None
+
+
+@dataclass(frozen=True)
+class PokemonSpritesOtherHome:
+    """Represent the Pokémon HOME sprites available for a Pokémon.
+
+    Attributes:
+        front_default (str | None): The URL of the default front-facing sprite, or `None` if unavailable.
+        front_female (str | None): The URL of the female front-facing sprite, or `None` if unavailable.
+        front_shiny (str | None): The URL of the shiny front-facing sprite, or `None` if unavailable.
+        front_shiny_female (str | None): The URL of the shiny female front-facing sprite, or `None` if unavailable.
+    """
+
+    front_default: str | None
+    front_female: str | None
+    front_shiny: str | None
+    front_shiny_female: str | None
+
+
+@dataclass(frozen=True)
+class PokemonSpritesOtherShowdown:
+    """Represent the Pokémon Showdown sprites available for a Pokémon.
+
+    Attributes:
+        front_default (str | None): The URL of the default front-facing sprite, or `None` if unavailable.
+        front_female (str | None): The URL of the female front-facing sprite, or `None` if unavailable.
+        front_shiny (str | None): The URL of the shiny front-facing sprite, or `None` if unavailable.
+        front_shiny_female (str | None): The URL of the shiny female front-facing sprite, or `None` if unavailable.
+        back_default (str | None): The URL of the default back-facing sprite, or `None` if unavailable.
+        back_female (str | None): The URL of the female back-facing sprite, or `None` if unavailable.
+        back_shiny (str | None): The URL of the shiny back-facing sprite, or `None` if unavailable.
+        back_shiny_female (str | None): The URL of the shiny female back-facing sprite, or `None` if unavailable.
+    """
+
+    front_default: str | None
+    front_female: str | None
+    front_shiny: str | None
+    front_shiny_female: str | None
+    back_default: str | None
+    back_female: str | None
+    back_shiny: str | None
+    back_shiny_female: str | None
+
+
+@dataclass(frozen=True)
+class PokemonSpritesOtherOfficialArtwork:
+    """Represent the official artwork available for a Pokémon.
+
+    Attributes:
+        front_default (str | None): The URL of the default official artwork, or `None` if unavailable.
+        front_shiny (str | None): The URL of the shiny official artwork, or `None` if unavailable.
+        versions (dict | None): Additional artwork data grouped by game version, or `None` if unavailable.
+    """
+
+    front_default: str | None
+    front_shiny: str | None
+    versions: dict | None
 
 
 @dataclass(frozen=True)
